@@ -51,7 +51,7 @@ disableTitleSeparator : true
 {{< social >}}
 </div>
 
-<button type="button" class="print-cv-btn no-print" onclick="window.print()">🖨️ Save as PDF</button>
+<a href="/cv/?print=1" target="_blank" rel="noopener" class="print-cv-btn no-print">🖨️ Save as PDF</a>
 
 </aside>
 
@@ -85,7 +85,7 @@ Outside of work: yes, I'm about to say the most cliché line in every bio ever w
 
 Lead the Data Platform team I previously contributed to as an Advanced Software Engineer, now focused on growing the team and steering its technical direction.
 
-* Manage and mentor the engineering team responsible for the company-wide **Data Platform** (Data Lake, Data Pipelines, Schema Management & Governance, Data Catalog, Metadata & Lineage, Data Quality, Query Engines, Orchestration, Monitoring & Observability, Secure access controls)
+* Manage and mentor the engineering team responsible for the company-wide **Data Platform**<span class="cv-skip"> (Data Lake, Data Pipelines, Schema Management & Governance, Data Catalog, Metadata & Lineage, Data Quality, Query Engines, Orchestration, Monitoring & Observability, Secure access controls)</span>
 * Own team roadmap and delivery, balancing platform reliability work with new capabilities for downstream ML and analytics teams
 * Hire, mentor, and grow engineers; run performance reviews and career development
 * Partner with cross-functional stakeholders (Product, ML, Security) to align platform investment with company priorities
@@ -102,7 +102,7 @@ Lead the Data Platform team I previously contributed to as an Advanced Software 
 
 Conduct cutting-edge research in computer systems, including operating systems, distributed systems, and networked systems.
 
-* Designed, developed, and operated a company-wide **Data Platform** enabling reliable ingestion, storage, discovery, and analytics across the organization: Data Lake, real-time and batch Data Pipelines, Schema Management & Governance, Data Catalog, Metadata & Lineage tracking, Data Quality frameworks, Query Engines (SQL/Presto/Spark), Orchestration (Airflow/K8s), Monitoring & Observability, Secure access controls
+* Designed, developed, and operated a company-wide **Data Platform** enabling reliable ingestion, storage, discovery, and analytics across the organization<span class="cv-skip">: Data Lake, real-time and batch Data Pipelines, Schema Management & Governance, Data Catalog, Metadata & Lineage tracking, Data Quality frameworks, Query Engines (SQL/Presto/Spark), Orchestration (Airflow/K8s), Monitoring & Observability, Secure access controls</span>
 * Designed and developed company-wide **Machine Learning** systems
 * Collaborated with cross-functional teams to integrate research findings into practical applications and products
 * Published research findings in top-tier conferences and journals
@@ -202,7 +202,7 @@ Modeled the domain of processes for planning railroad resources.
 <div class="speaking-list">
 
 <div class="speaking-item">
-<div class="speaking-date">Nov 2020</div>
+<div class="speaking-date">Nov 2019</div>
 <div class="speaking-body">
 <a class="speaking-title" href="https://www.bigthingsconference.com/2019/schedule/from-euros-to-zero-using-probabilistic-data-structures-to-reduce-costs/" target="_blank" rel="noopener">From euros to zero: using Probabilistic Data Structures to reduce costs <span class="exp-arrow">↗</span></a>
 <p class="speaking-venue">Big Things Conference · Madrid</p>
@@ -247,7 +247,7 @@ Modeled the domain of processes for planning railroad resources.
 <div class="education-date">2007 — 2011</div>
 <div class="education-body">
 <h3 class="education-title">BSc in Applied Mathematics and Computation</h3>
-<p class="education-org">Técnico, Universidade Técnica de Lisboa</p>
+<p class="education-org">Técnico, <span class="cv-skip">Universidade Técnica de </span>Lisboa</p>
 </div>
 </div>
 

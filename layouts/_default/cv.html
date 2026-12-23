@@ -1,0 +1,151 @@
+{{- /*
+  One-page CV, served at /cv/ and used by the "Save as PDF" button.
+
+  It re-renders the homepage content (content/_index.md), so there is only one
+  place to edit. What makes it onto the page is decided by the CSS below:
+    - bullets are kept by position: put the most important ones first
+    - anything wrapped in class="cv-skip" shows on the site but not here
+  The theme's stylesheet is deliberately not loaded.
+*/ -}}
+{{- $home := site.GetPage "/" -}}
+{{- $social := site.Params.social.centralized -}}
+
+{{- /* Contact links, from config.toml. Icons: Font Awesome Free (CC BY 4.0). */ -}}
+{{- $links := slice -}}
+{{- with site.Params.author.email -}}
+  {{- $links = $links | append (dict "icon" "envelope" "url" (print "mailto:" .) "text" .) -}}
+{{- end -}}
+{{- with $social.linkedin -}}
+  {{- $id := index . 0 -}}
+  {{- $links = $links | append (dict "icon" "linkedin" "url" (print "https://www.linkedin.com/in/" $id) "text" (print "linkedin.com/in/" $id)) -}}
+{{- end -}}
+{{- with $social.github -}}
+  {{- $id := index . 0 -}}
+  {{- $links = $links | append (dict "icon" "github" "url" (print "https://github.com/" $id) "text" (print "github.com/" $id)) -}}
+{{- end -}}
+{{- with $social.stackoverflow -}}
+  {{- $id := index . 0 -}}
+  {{- $links = $links | append (dict "icon" "stack-overflow" "url" (print "https://stackoverflow.com/users/" $id) "text" (path.Base $id)) -}}
+{{- end -}}
+{{- with $social.x -}}
+  {{- $id := strings.TrimPrefix "@" (index . 0) -}}
+  {{- $links = $links | append (dict "icon" "x-twitter" "url" (print "https://x.com/" $id) "text" (print "@" $id)) -}}
+{{- end -}}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, follow">
+<title>{{ .Title }}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* The shorter bottom margin is spare room, so small edits don't spill over */
+  @page { size: A4; margin: 15mm 17mm 10mm; }
+
+  :root { --ink: #1a1a1a; --muted: #555; --accent: #7a5c00; --rule: #d9d2bd; }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font: 11pt/1.32 "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--ink);
+    background: #fff;
+  }
+
+  a { color: inherit; text-decoration: none; }
+  strong { font-weight: 600; }
+  .sheet { position: relative; }
+
+  /* Left out of the one-pager */
+  .cv-skip, .no-print, .portfolio-nav, .portfolio-socials,
+  .portfolio-pitch, .exp-arrow, #interests, #about p:nth-of-type(n+2) { display: none; }
+
+  /* Header */
+  .portfolio-identity { position: relative; min-height: 21mm; padding: 2.5mm 0 0 26mm; }
+  .round-frame {
+    position: absolute; top: 0; left: 0; width: 21mm; height: 21mm;
+    border-radius: 50%; object-fit: cover; object-position: 50% 15%;
+  }
+  h1 { font-size: 25pt; line-height: 1.1; letter-spacing: -0.02em; }
+  .portfolio-role { margin-top: 1mm; font-size: 13pt; font-weight: 600; color: var(--accent); }
+  .cv-contact {
+    position: absolute; z-index: 1; top: 2.5mm; right: 0; list-style: none;
+    display: grid; grid-auto-flow: column; grid-template-rows: repeat(3, auto); gap: 0.6mm 5mm;
+    font-size: 10pt;
+  }
+  .cv-contact a { display: flex; align-items: center; gap: 1.8mm; }
+  .cv-contact svg { width: 3.8mm; height: 3.8mm; color: var(--accent); }
+
+  /* Sections */
+  .portfolio-section { margin-top: 3.6mm; }
+  .portfolio-section-title {
+    margin-bottom: 1.6mm; padding-bottom: 0.6mm;
+    border-bottom: 1px solid var(--rule);
+    font-size: 10pt; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--accent);
+  }
+
+  /* Experience: the three latest roles show their top bullets and tech,
+     older ones just their one-line intro */
+  .exp-card { margin-bottom: 2.2mm; break-inside: avoid; }
+  .exp-date, .speaking-date, .education-date { float: right; margin-left: 5mm; color: var(--muted); }
+  h3 { font-size: 11pt; font-weight: 600; }
+  .exp-body ul { padding-left: 4.5mm; }
+  .exp-body li::marker { color: var(--accent); }
+  .exp-pills { color: var(--muted); }
+  .pill:not(:last-child)::after { content: ", "; }
+
+  .exp-card:nth-child(1) li:nth-child(n+4),
+  .exp-card:nth-child(2) li:nth-child(n+3),
+  .exp-card:nth-child(3) li:nth-child(n+3),
+  .exp-card:nth-child(-n+3) .exp-body > p,
+  .exp-card:nth-child(n+4) ul,
+  .exp-card:nth-child(n+4) .exp-pills { display: none; }
+
+  /* Speaking and education */
+  .speaking-item:nth-child(n+3), .education-thesis { display: none; }
+  .speaking-title { font-weight: 600; }
+  .speaking-title, .education-title { display: inline; margin-right: 2mm; }
+  .speaking-venue, .education-org { display: inline-block; color: var(--muted); }
+  .speaking-item, .education-item { margin-bottom: 0.8mm; }
+
+  /* Skills: "Label: a, b, c" */
+  .skills-group { display: inline-block; margin-right: 3mm; }
+  .skills-group-label { display: inline; font-weight: 600; }
+  .skills-group-label::after { content: ": "; }
+  .skills-group .exp-pills { display: inline; color: inherit; }
+
+  /* On screen, show it as a sheet of paper */
+  @media screen {
+    html { background: #e7e5df; }
+    .sheet { max-width: 210mm; min-height: 297mm; margin: 8mm auto; padding: 15mm 17mm; background: #fff; }
+    .cv-contact { top: 17.5mm; right: 17mm; }
+  }
+  @media screen and (max-width: 700px) {
+    .sheet { margin: 0; padding: 6mm; }
+    .cv-contact { position: static; margin-bottom: 5mm; grid-auto-flow: row; grid-template: none; }
+  }
+</style>
+</head>
+<body>
+<main class="sheet">
+<ul class="cv-contact">
+  {{- range $links }}
+  <li><a href="{{ .url | safeURL }}">{{ (resources.Get (printf "icons/%s.svg" .icon)).Content | safeHTML }}{{ .text }}</a></li>
+  {{- end }}
+</ul>
+{{ $home.Content }}
+</main>
+<script>
+  // Opened from the "Save as PDF" button: print once the fonts are in.
+  if (new URLSearchParams(location.search).get("print") === "1") {
+    window.addEventListener("load", function () {
+      document.fonts.ready.then(function () { window.print(); });
+    });
+  }
+</script>
+</body>
+</html>
