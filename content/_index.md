@@ -170,6 +170,10 @@ Designed and implemented Machine Learning use cases.
 * Malware detection engine (AWS Cloud Services, Keras, Python, Scala, Spark)
 * Partner trainer certified by Cloudera
 
+<div class="exp-pills">
+<span class="pill">AWS</span><span class="pill">Elastic Search</span><span class="pill">Python</span><span class="pill">Heroku</span><span class="pill">Jenkins</span><span class="pill">Pandas</span><span class="pill">Keras</span><span class="pill">Scala</span><span class="pill">Spark</span>
+</div>
+
 </div>
 </article>
 
