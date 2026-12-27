@@ -22,7 +22,7 @@ button.go{background:#ffb185;color:#2b1006}button:hover,a.pdf:hover{filter:brigh
 #log small{font-size:15px;color:#d9bfc9}#log p{margin:6px 0 0;max-width:36em}#log ul{margin:8px 0 0;padding-left:1.1em}#log li{margin:4px 0}#log li::marker{color:var(--c)}#log a{color:#fdeee6;text-underline-offset:3px}
 #log .m{color:var(--c);font-weight:600}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-@media(min-width:820px){#log{left:auto;top:0;width:min(420px,42%);height:auto;border-radius:0;transform:translateX(105%);padding:84px 32px 100px}.at #bar{left:auto;width:min(420px,42%)}.at .soc{position:fixed;right:20px;top:16px}header{padding:18px 20px 0 28px}}
+@media(min-width:820px){#log{left:auto;top:0;width:min(420px,42%);height:auto;border-radius:0;transform:translateX(105%);padding:84px 32px 100px}.at #bar{left:auto;width:min(420px,42%)}.at .soc{position:fixed;right:20px;top:16px}header{padding:18px 20px 0 28px}header p{max-width:none}}
 
 /* The text page */
 .js #text{display:none}html:not(.js) :is(canvas,header,#list,#log,#bar,#back),html:not(.js) body>nav{display:none}
