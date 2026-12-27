@@ -1,0 +1,24 @@
+{{- $social := site.Params.social.centralized -}}
+
+{{- /* Contact links, from config.toml. Icons: Font Awesome Free (CC BY 4.0). */ -}}
+{{- $links := slice -}}
+{{- with site.Params.author.email -}}
+  {{- $links = $links | append (dict "icon" "envelope" "url" (print "mailto:" .) "text" .) -}}
+{{- end -}}
+{{- with $social.linkedin -}}
+  {{- $id := index . 0 -}}
+  {{- $links = $links | append (dict "icon" "linkedin" "url" (print "https://www.linkedin.com/in/" $id) "text" (print "linkedin.com/in/" $id)) -}}
+{{- end -}}
+{{- with $social.github -}}
+  {{- $id := index . 0 -}}
+  {{- $links = $links | append (dict "icon" "github" "url" (print "https://github.com/" $id) "text" (print "github.com/" $id)) -}}
+{{- end -}}
+{{- with $social.stackoverflow -}}
+  {{- $id := index . 0 -}}
+  {{- $links = $links | append (dict "icon" "stack-overflow" "url" (print "https://stackoverflow.com/users/" $id) "text" (path.Base $id)) -}}
+{{- end -}}
+{{- with $social.x -}}
+  {{- $id := strings.TrimPrefix "@" (index . 0) -}}
+  {{- $links = $links | append (dict "icon" "x-twitter" "url" (print "https://x.com/" $id) "text" (print "@" $id)) -}}
+{{- end -}}
+{{- return $links -}}

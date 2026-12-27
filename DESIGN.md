@@ -1,3 +1,17 @@
+# Homepage: the star map
+
+The homepage is a map of planets, one per company, plus Técnico and Home.
+It replaced the two-column layout described further down, which now only applies to the theme's other pages.
+
+- **Content:** `content/_index.md`, as before (also through `/admin`). It is rendered into `#text`, and `assets/js/space.js` builds the planets from it.
+- **New job:** add an `exp-card` in the same shape as the others (`Mon YYYY — Present`, `Title @ Company`). It becomes a planet. Give it colours in `LOOK` in `space.js`, or it gets a plain rocky one.
+- **Moons:** the `pill`s of each job. **Signals:** talks, attached to wherever you worked at the time.
+- **Text version:** `/#text`. Visitors without JavaScript get it automatically, and so does everyone if the map fails to start.
+- **PDF:** the button opens `/cv/`, the one-page version. Printing the homepage gives the full text.
+- **Link preview:** `static/star-map.jpg` is a screenshot, so retake it if the map changes.
+
+---
+
 # Portfolio Design Specification & System Prompt
 
 **Source Reference:** [brittanychiang.com](https://brittanychiang.com/)  

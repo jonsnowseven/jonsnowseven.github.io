@@ -1,32 +1,64 @@
-{{ define "main" }}
+{{- /*
+  The homepage: a star map drawn from the content below it.
 
-  {{ $paginator := .Paginate (where .Site.RegularPages "Type" "in" .Site.Params.mainSections) }}
-
-  <main class="index">
-
-    {{ if .Content }}
-      <article>      
-        <header>
-          
-          {{ if .Params.cover }}
-            {{ partial "cover" . }}
-          {{ end }}
-          
-        </header>
-        
-        {{ partial "table-of-contents" . }}
-        {{ partial "processed-content" . }}
-        
-      </article>
-    {{ else }}
-    
-      <h1>{{ .Title | emojify | default (T "posts") }}</h1>
-      
-      {{ partial "post-list" . }}
-      {{ partial "pagination" . }}
-      
-    {{ end }}
-
-  </main>
-
-{{ end }}
+  content/_index.md is rendered into #text. assets/js/space.js reads that and
+  builds the planets, so there is only one place to edit. Without JavaScript,
+  and at /#text, visitors get #text itself. The theme is not used here.
+*/ -}}
+{{- $links := partial "contact-links" . -}}
+{{- $css := resources.Get "css/space.css" | minify | fingerprint -}}
+{{- $js := resources.Get "js/space.js" | minify | fingerprint -}}
+{{- $labels := dict "envelope" "Email" "linkedin" "LinkedIn" "github" "GitHub" "stack-overflow" "Stack Overflow" "x-twitter" "X" -}}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ .Title }}</title>
+<meta name="description" content="{{ .Description }}">
+<link rel="canonical" href="{{ .Permalink }}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ .Title }}">
+<meta property="og:description" content="{{ .Description }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:image" content="{{ "star-map.jpg" | absURL }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#150d1d">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+{{- range $links }}{{ if ne .icon "envelope" }}
+<link rel="me" href="{{ .url }}">{{ end }}{{ end }}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<header>
+  <div>
+    <h1>{{ site.Params.author.name }}</h1>
+    <p><b id="role"></b>Tap a planet to visit. In a hurry? <a href="#text">Read it as text</a>.</p>
+  </div>
+  <div class="soc" id="soc">
+    {{- range $links }}{{ $t := printf "%s: %s" (index $labels .icon) .text }}
+    <a href="{{ .url | safeURL }}" target="_blank" rel="noopener" title="{{ $t }}" aria-label="{{ $t }}">{{ (resources.Get (printf "icons/%s.svg" .icon)).Content | replaceRE "<svg " "<svg width=\"22\" height=\"22\" fill=\"currentColor\" aria-hidden=\"true\" " | safeHTML }}</a>
+    {{- end }}
+  </div>
+</header>
+<nav class="sr" aria-label="Planets" id="list"></nav>
+<section id="log" aria-live="polite" tabindex="-1"></section>
+<div id="bar">
+  <button class="go out" id="tour">Start the tour</button>
+  <a class="pdf out" href="/cv/?print=1" target="_blank" rel="noopener">Save as PDF</a>
+  <button class="in" id="prev"></button><button class="in" id="map">Map</button><button class="in go" id="next"></button>
+</div>
+<div id="back"><a href="#map">Back to the map</a></div>
+<main id="text">
+{{ .Content }}
+</main>
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
+</body>
+</html>
